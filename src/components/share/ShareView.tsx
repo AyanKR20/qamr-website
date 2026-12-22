@@ -59,21 +59,25 @@ function VerifiedBadge() {
   );
 }
 
-function PremiumBadge() {
+// Same badge as the app: gold circle with a white tick.
+function PlusBadge() {
   return (
-    <span className="qv-badge" title="Premium" aria-label="Premium">
+    <span className="qv-badge" title="Qamr Plus" aria-label="Qamr Plus">
       <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          fill="#d4bf8a"
-          d="M12 1l2.6 1.9 3.2-.2 1 3 2.7 1.7-1 3 1 3-2.7 1.7-1 3-3.2-.2L12 23l-2.6-1.9-3.2.2-1-3L2.5 15.6l1-3-1-3 2.7-1.7 1-3 3.2.2z"
-        />
+        <defs>
+          <linearGradient id="qv-plus-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="#ffd76a" />
+            <stop offset="1" stopColor="#b77900" />
+          </linearGradient>
+        </defs>
+        <circle cx="12" cy="12" r="12" fill="url(#qv-plus-gold)" />
         <path
           fill="none"
-          stroke="#0b0713"
-          strokeWidth="2"
+          stroke="#fff"
+          strokeWidth="3.1"
           strokeLinecap="round"
           strokeLinejoin="round"
-          d="M8.5 12l2.3 2.3 4.7-4.9"
+          d="M7 12.7l3.6 3.6 6.7-8.1"
         />
       </svg>
     </span>
@@ -172,7 +176,7 @@ export default function ShareView({ kind, preview }: Props) {
                     {preview.display_name || preview.username || "Qamr user"}
                   </span>
                   {preview.is_premium ? (
-                    <PremiumBadge />
+                    <PlusBadge />
                   ) : preview.is_verified ? (
                     <VerifiedBadge />
                   ) : null}
