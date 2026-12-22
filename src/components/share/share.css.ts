@@ -122,6 +122,19 @@ export const SHARE_CSS = `
 
 .qv-appnote{padding:0 18px 6px;font-size:12px;color:var(--muted);text-align:center;}
 
+/* Invite */
+.qv-invite{padding:34px 22px 22px;text-align:center;}
+.qv-invite .qv-avatar{width:88px;height:88px;font-size:30px;margin:0 auto 18px;}
+.qv-invite h1{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.02em;color:var(--fg);}
+.qv-invite p{font-size:15px;line-height:1.55;color:var(--fg-dim);margin-top:10px;}
+.qv-code{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:22px;
+  padding:14px 18px;border-radius:16px;border:1px solid var(--bord-lt);background:rgba(212,191,138,.05);
+  color:var(--fg);font:inherit;cursor:pointer;
+}
+.qv-code b{font-size:21px;letter-spacing:.14em;}
+.qv-code span{font-size:13px;font-weight:600;color:var(--acc-lt);}
+
 /* Footer */
 .qv-footer{
   position:relative;z-index:1;text-align:center;padding:20px;font-size:11.5px;letter-spacing:.06em;color:var(--muted);

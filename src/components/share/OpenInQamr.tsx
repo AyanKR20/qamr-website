@@ -2,10 +2,16 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef } from "react";
-import { detectPlatform, getStoreLink } from "@/lib/share/links";
+import {
+  detectPlatform,
+  getInviteReferrer,
+  getStoreLink,
+} from "@/lib/share/links";
 
 type Props = {
   deepLink: string;
+  /** Carried through the store so the invite survives the install. */
+  inviteCode?: string;
 };
 
 /**
@@ -16,7 +22,7 @@ type Props = {
  * back to the correct store after a short delay. Download Qamr goes to /store,
  * which auto-detects the platform (App Store / Play Store) or shows both.
  */
-export default function OpenInQamr({ deepLink }: Props) {
+export default function OpenInQamr({ deepLink, inviteCode }: Props) {
   const timerRef = useRef<number | null>(null);
 
   const clearTimer = useCallback(() => {
@@ -48,11 +54,11 @@ export default function OpenInQamr({ deepLink }: Props) {
     // On mobile, fall back to the store if the app didn't take over.
     if (platform === "ios" || platform === "android") {
       timerRef.current = window.setTimeout(() => {
-        window.location.href = getStoreLink(platform);
+        window.location.href = getStoreLink(platform, inviteCode);
       }, 1600);
     }
     window.location.href = deepLink;
-  }, [deepLink, clearTimer]);
+  }, [deepLink, inviteCode, clearTimer]);
 
   return (
     <div className="qs-ctas">
@@ -72,7 +78,10 @@ export default function OpenInQamr({ deepLink }: Props) {
         </svg>
         <span>Open in Qamr</span>
       </button>
-      <Link className="qv-btn qv-btn-secondary" href="/store">
+      <Link
+        className="qv-btn qv-btn-secondary"
+        href={inviteCode ? `/store?${getInviteReferrer(inviteCode)}` : "/store"}
+      >
         <svg
           width="18"
           height="18"

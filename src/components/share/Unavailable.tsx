@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SHARE_CSS } from "./share.css";
 
 type Props = {
-  kind: "post" | "reel";
+  kind: "post" | "reel" | "invite";
 };
 
 /** Clean "content unavailable" state for deleted/private/invalid links. */

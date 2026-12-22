@@ -97,6 +97,38 @@ async function fetchPreview(
   return data;
 }
 
+export type InvitePreview = {
+  username: string | null;
+  display_name: string | null;
+  avatar_url: string | null;
+};
+
+/** Who an invite code belongs to, or null when the code doesn't exist. */
+export const getInvitePreview = cache(
+  async (code: string): Promise<InvitePreview | null> => {
+    if (!/^[A-Za-z0-9]{6,12}$/.test(code)) return null;
+    const url = baseUrl();
+    const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!url || !anon) return null;
+    try {
+      const res = await fetch(`${url}/rest/v1/rpc/public_invite_preview`, {
+        method: "POST",
+        headers: {
+          apikey: anon,
+          Authorization: `Bearer ${anon}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ p_code: code }),
+        next: { revalidate: 60 },
+      });
+      if (!res.ok) return null;
+      return (await res.json()) as InvitePreview | null;
+    } catch {
+      return null;
+    }
+  }
+);
+
 export const getPostPreview = cache((id: string) =>
   fetchPreview("public_post_preview", "p_post_id", id)
 );

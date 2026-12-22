@@ -34,7 +34,19 @@ export function detectPlatform(userAgent: string | null | undefined): Platform {
   return "other";
 }
 
+/**
+ * Google Play hands this to the app after install, which is how an Android
+ * friend gets the invite without typing the code. The App Store has no
+ * equivalent.
+ */
+export function getInviteReferrer(code: string): string {
+  return `referrer=${encodeURIComponent(`invite=${code}`)}`;
+}
+
 /** Store link for a platform. `other` defaults to the App Store. */
-export function getStoreLink(platform: Platform): string {
-  return platform === "android" ? PLAY_STORE_URL : APP_STORE_URL;
+export function getStoreLink(platform: Platform, inviteCode?: string): string {
+  if (platform !== "android") return APP_STORE_URL;
+  return inviteCode
+    ? `${PLAY_STORE_URL}&${getInviteReferrer(inviteCode)}`
+    : PLAY_STORE_URL;
 }
