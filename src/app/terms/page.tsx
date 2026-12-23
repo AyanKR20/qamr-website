@@ -100,6 +100,28 @@ const TERMS: Section[] = [
     ],
   },
   {
+    title: "Subscriptions and Purchases",
+    body: [
+      "Qamr is free to use. Qamr Plus is an optional subscription that adds extra features. The Quran, prayer times, Qibla, duas and hadith do not require it.",
+      "When you subscribe to Qamr Plus:",
+      [
+        "You can choose a monthly or yearly plan. The price for your country is shown before you confirm.",
+        "Payment is charged to your Apple Account or Google Play account when you confirm the purchase",
+        "Your plan renews automatically at the end of each period unless you cancel at least 24 hours before it ends",
+        "You can cancel at any time in your App Store or Google Play subscription settings. You keep Qamr Plus until the end of the period you have paid for.",
+        "Deleting the app or your Qamr account does not cancel your subscription. Please cancel it in the store.",
+      ],
+      "If a free trial is offered, it is for new subscribers only. Unless you cancel at least 24 hours before the trial ends, it becomes a paid subscription at the price shown.",
+      "We also offer one-time purchases, which do not renew:",
+      [
+        "A Plus Pass gives 30 days of Qamr Plus to you or someone you choose, where available",
+        "A gift to Qamr supports the app. It does not unlock any features and is not a charitable donation.",
+      ],
+      "Payments and refunds are handled by Apple or Google under their own terms. To ask for a refund, contact the store you bought from. Nothing here limits rights you have under the law where you live.",
+      "We may change prices or features over time. If the price of your subscription goes up, the store will tell you before you are charged.",
+    ],
+  },
+  {
     title: "Termination",
     body: [
       "We may suspend or terminate your access if you violate these Terms.",
@@ -232,11 +254,11 @@ export default function QamrTerms() {
             </p>
             <div className="pp-meta">
               <span>
-                Effective <strong>April 20, 2026</strong>
+                Effective <strong>December 23, 2026</strong>
               </span>
               <span className="divider" />
               <span>
-                Version <strong>1.0</strong>
+                Version <strong>1.1</strong>
               </span>
             </div>
           </div>
